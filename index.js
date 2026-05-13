@@ -22,3 +22,42 @@ function findPairs(arr, target) {
 
     return pairs;
 }
+
+// 3: Check if an array is a palindrome
+function isArrayPalindrome(arr) {
+  let left = 0, right = arr.length - 1;
+  while (left < right) {
+    if (arr[left] !== arr[right]) return false;
+    left++;
+    right--;
+  }
+  return true;
+}
+
+
+// 4: Rotate a matrix 90 degrees clockwise
+function rotateMatrix(matrix) {
+  const n = matrix.length;
+  for (let i = 0; i < n; i++) {
+    for (let j = i + 1; j < n; j++) {
+      [matrix[i][j], matrix[j][i]] = [matrix[j][i], matrix[i][j]];
+    }
+  }
+  for (let i = 0; i < n; i++) {
+    matrix[i].reverse();
+  }
+  return matrix;
+}
+
+// 5: Remove duplicates from a string
+function removeDuplicates(str) {
+  const seen = new Set();
+  let result = '';
+  for (const ch of str) {
+    if (!seen.has(ch)) {
+      seen.add(ch);
+      result += ch;
+    }
+  }
+  return result;
+}
